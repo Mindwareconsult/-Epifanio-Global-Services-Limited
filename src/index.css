@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-egs-navy: #082757;
+  --color-egs-navy-hover: #0C326E;
+  --color-egs-steel: #315E8C;
+  --color-egs-yellow: #F9DA14;
+  --color-egs-yellow-hover: #E5C70E;
+  --color-egs-light: #F8FAFC;
+  --color-egs-dark: #0E1724;
+  --color-egs-neutral: #4F575B;
+  --color-egs-border: #D3DCE5;
+  --color-egs-whatsapp: #25D366;
+}
+
+@font-face {
+  font-family: 'Teko';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/teko-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-500-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-600-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-700-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Teko Fallback';
+  font-weight: 100 900;
+  src: local('Arial'), local('Liberation Sans'), local('DejaVu Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 68%;
+  ascent-override: 118%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Chakra Petch Fallback';
+  font-weight: 100 900;
+  src: local('Arial'), local('Liberation Sans'), local('DejaVu Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 85%;
+  ascent-override: 105%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  font-weight: 100 900;
+  src: local('Arial'), local('Liberation Sans'), local('DejaVu Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 95%;
+  ascent-override: 103%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    /* Typography */
+    --font-heading: 'Teko', 'Teko Fallback', 'Chakra Petch', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+    --font-tech: 'Chakra Petch', 'Chakra Petch Fallback', monospace, sans-serif;
+
+    /* Epifanio Global Services Brand Colour Tokens */
+    --egs-navy: #082757;
+    --egs-navy-hover: #0C326E;
+    --egs-steel: #315E8C;
+    --egs-yellow: #F9DA14;
+    --egs-yellow-hover: #E5C70E;
+    --egs-bg-light: #F8FAFC;
+    --egs-bg-surface: #FFFFFF;
+    --egs-bg-dark: #0E1724;
+    --egs-text-dark: #0E1724;
+    --egs-text-neutral: #4F575B;
+    --egs-border: #D3DCE5;
+    --egs-whatsapp: #25D366;
+    --egs-whatsapp-hover: #1EBE5B;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--egs-text-neutral);
+    background-color: var(--egs-bg-light);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: 0.02em;
+  }
+
+  .font-tech {
+    font-family: var(--font-tech);
+  }
+}
+
+/* Subtle Architectural Grids & Surface Utilities (Epifanio Brand Palette) */
+.bg-grid-industrial {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(49, 94, 140, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 94, 140, 0.08) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(rgba(49, 94, 140, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.steel-sheen {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(49, 94, 140, 0.04) 100%);
+}
+
+.border-rivet {
+  border-style: solid;
+  border-color: var(--egs-border);
+}
+
+/* Architectural Corner Accents */
+.corner-bracket {
+  position: relative;
+}
+.corner-bracket::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--egs-yellow);
+  border-left: 2px solid var(--egs-yellow);
+}
+.corner-bracket::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--egs-steel);
+  border-right: 2px solid var(--egs-steel);
+}
