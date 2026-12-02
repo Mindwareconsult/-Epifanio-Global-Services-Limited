@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { X, Send, MessageSquare, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
+import { X, Send, MessageSquare, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/company';
 import { SERVICES } from '../../data/services';
 
@@ -42,52 +43,63 @@ function resolveInitialService(preselected?: string): string {
   return match ? match.id : 'general-waterproofing-enquiry';
 }
 
+const INITIAL_FORM_DATA = {
+  fullName: '',
+  phone: '',
+  email: '',
+  service: SERVICE_OPTIONS[0].id,
+  propertyLocation: '',
+  roofType: 'Not specified',
+  estimatedArea: '',
+  timeline: 'Not specified',
+  projectDescription: '',
+  preferredContact: 'WhatsApp'
+};
+
 export default function QuoteModal({ isOpen, onClose, preselectedService }: QuoteModalProps) {
+  const [state, handleFormspreeSubmit, resetFormspree] = useForm('mkjrdvyp');
   const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    service: resolveInitialService(preselectedService),
-    propertyLocation: '',
-    roofType: 'Not specified',
-    estimatedArea: '',
-    timeline: 'Not specified',
-    projectDescription: '',
-    preferredContact: 'WhatsApp'
+    ...INITIAL_FORM_DATA,
+    service: resolveInitialService(preselectedService)
   });
 
-  const [isPrepared, setIsPrepared] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const resetFormspreeRef = useRef(resetFormspree);
+  resetFormspreeRef.current = resetFormspree;
 
   const primaryPhone = COMPANY_INFO.phones[0];
 
   const resetAndClose = useCallback(() => {
-    setIsPrepared(false);
     setErrorMsg('');
+    resetFormspreeRef.current();
     setFormData({
-      fullName: '',
-      phone: '',
-      email: '',
-      service: resolveInitialService(undefined),
-      propertyLocation: '',
-      roofType: 'Not specified',
-      estimatedArea: '',
-      timeline: 'Not specified',
-      projectDescription: '',
-      preferredContact: 'WhatsApp'
+      ...INITIAL_FORM_DATA,
+      service: resolveInitialService(undefined)
     });
     onClose();
   }, [onClose]);
 
-  // Keep preselected service synced and manage focus restoration
+  const handleSubmitAnother = () => {
+    setErrorMsg('');
+    resetFormspreeRef.current();
+    setFormData({
+      ...INITIAL_FORM_DATA,
+      service: resolveInitialService(preselectedService)
+    });
+    window.setTimeout(() => {
+      firstInputRef.current?.focus();
+    }, 10);
+  };
+
+  // Keep preselected service synced, reset prior Formspree state on reopen, and manage focus restoration
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current = document.activeElement as HTMLElement | null;
-      setIsPrepared(false);
+      resetFormspreeRef.current();
       setFormData((prev) => ({
         ...prev,
         service: resolveInitialService(preselectedService)
@@ -147,8 +159,12 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }: Quot
   const selectedServiceObj = SERVICE_OPTIONS.find((s) => s.id === formData.service);
   const serviceTitle = selectedServiceObj ? selectedServiceObj.title : 'General Waterproofing Enquiry';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (state.submitting) {
+      return;
+    }
 
     if (!formData.fullName.trim()) {
       setErrorMsg('Please enter your full name.');
@@ -161,12 +177,10 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }: Quot
       return;
     }
 
-    if (formData.email.trim()) {
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(formData.email.trim())) {
-        setErrorMsg('Please enter a valid email address or leave the email field blank.');
-        return;
-      }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim() || !emailPattern.test(formData.email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
     }
 
     if (!formData.propertyLocation.trim()) {
@@ -180,7 +194,14 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }: Quot
     }
 
     setErrorMsg('');
-    setIsPrepared(true);
+
+    try {
+      await handleFormspreeSubmit(e);
+    } catch {
+      setErrorMsg(
+        'We could not submit your quote request right now. Please try again or contact us directly by phone, WhatsApp, or email.'
+      );
+    }
   };
 
   const generateWhatsAppUrl = () => {
@@ -195,9 +216,7 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }: Quot
 • *Estimated Roof Area:* ${formData.estimatedArea.trim() || 'Not specified'}
 • *Project Timeline:* ${formData.timeline}
 • *Preferred Follow-Up:* ${formData.preferredContact}
-• *Project Description:* ${formData.projectDescription.trim()}
-
-Please let me know how we can schedule an assessment or discuss the right waterproofing solution.`;
+• *Project Description:* ${formData.projectDescription.trim()}`;
 
     return `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
   };
@@ -221,6 +240,13 @@ ${formData.projectDescription.trim()}`);
 
     return `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
   };
+
+  const hasFormspreeError = Boolean(state.errors);
+  const rawFormErrors = state.errors?.getFormErrors() ?? [];
+  const hasTechnicalNetworkError = rawFormErrors.some((err) =>
+    /failed to fetch|networkerror|load failed|unexpected response format|json/i.test(err.message)
+  );
+  const showErrorBanner = Boolean(errorMsg) || hasFormspreeError;
 
   return (
     <div
@@ -267,24 +293,26 @@ ${formData.projectDescription.trim()}`);
 
         {/* Modal Body */}
         <div className="p-6">
-          {isPrepared ? (
-            <div className="text-center py-6 space-y-5">
+          {state.succeeded ? (
+            <div role="status" aria-live="polite" className="text-center py-6 space-y-5">
               <div className="w-16 h-16 bg-[#082757]/10 border-2 border-[#082757] rounded-full flex items-center justify-center mx-auto text-[#082757]">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
               <div className="space-y-2">
                 <h3 className="text-2xl font-heading font-bold text-[#082757] uppercase">
-                  Your Quote Enquiry Is Ready to Send
+                  Quote Request Submitted
                 </h3>
                 <p className="text-sm text-[#4F575B] max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-[#0E1724]">{formData.fullName.trim()}</strong>. Your enquiry for{' '}
-                  <strong className="text-[#082757]">{serviceTitle}</strong> at{' '}
-                  <strong className="text-[#0E1724]">{formData.propertyLocation.trim()}</strong> has been formatted locally. Select WhatsApp or Email below to send it directly to our team.
+                  Thank you for contacting {COMPANY_INFO.name}. Your enquiry has been submitted successfully. Our team will review your message and get back to you using the contact details provided.
+                </p>
+                <p className="text-xs text-[#4F575B] max-w-md mx-auto">
+                  Service: <strong className="text-[#082757]">{serviceTitle}</strong> • Location:{' '}
+                  <strong className="text-[#0E1724]">{formData.propertyLocation.trim()}</strong>
                 </p>
               </div>
 
-              {/* Direct Handoff Actions */}
+              {/* Optional Direct Follow-Up Channels */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href={generateWhatsAppUrl()}
@@ -293,14 +321,14 @@ ${formData.projectDescription.trim()}`);
                   className="w-full sm:w-auto px-6 py-3 bg-[#25D366] hover:bg-[#1EBE5B] text-[#082757] font-tech font-bold uppercase tracking-wider text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 rounded-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082757]"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  Send via WhatsApp
+                  Follow Up on WhatsApp
                 </a>
                 <a
                   href={generateMailtoUrl()}
                   className="w-full sm:w-auto px-6 py-3 bg-[#082757] hover:bg-[#0C326E] text-white font-tech font-bold uppercase tracking-wider text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 rounded-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082757]"
                 >
-                  <Send className="w-4 h-4 text-[#F9DA14]" />
-                  Open Email App
+                  <Mail className="w-4 h-4 text-[#F9DA14]" />
+                  Email Us Directly
                 </a>
               </div>
 
@@ -318,10 +346,10 @@ ${formData.projectDescription.trim()}`);
               <div className="pt-2 flex items-center justify-center gap-5">
                 <button
                   type="button"
-                  onClick={() => setIsPrepared(false)}
+                  onClick={handleSubmitAnother}
                   className="text-xs font-semibold text-[#315E8C] hover:text-[#082757] underline cursor-pointer"
                 >
-                  Edit Details
+                  Submit Another Request
                 </button>
                 <button
                   type="button"
@@ -334,13 +362,51 @@ ${formData.projectDescription.trim()}`);
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              {errorMsg && (
+              {/* Hidden metadata fields for Formspree */}
+              <input type="hidden" name="_subject" value="Epifanio Website — Request a Quote" />
+              <input type="hidden" name="source" value="Request a Quote Modal" />
+              <input type="hidden" name="serviceTitle" value={serviceTitle} />
+
+              {showErrorBanner && (
                 <div
                   role="alert"
-                  className="p-3 bg-red-50 border border-red-200 rounded-sm flex items-center gap-2 text-xs text-red-700"
+                  aria-live="assertive"
+                  className="p-3.5 bg-red-50 border border-red-200 rounded-sm space-y-2 text-xs text-red-800"
                 >
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600" />
-                  <span>{errorMsg}</span>
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-semibold">
+                        {errorMsg ||
+                          'We could not submit your quote request right now. Please check your details and try again.'}
+                      </p>
+                      {!hasTechnicalNetworkError && (
+                        <ValidationError errors={state.errors} className="text-red-700" />
+                      )}
+                    </div>
+                  </div>
+                  {hasFormspreeError && (
+                    <p className="text-[11px] text-red-800 pl-6">
+                      You can also reach us directly by calling{' '}
+                      <a href={`tel:${primaryPhone.raw}`} className="font-bold underline">
+                        {primaryPhone.number}
+                      </a>
+                      , messaging on{' '}
+                      <a
+                        href={generateWhatsAppUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold underline"
+                      >
+                        WhatsApp
+                      </a>
+                      , or emailing{' '}
+                      <a href={`mailto:${COMPANY_INFO.email}`} className="font-bold underline">
+                        {COMPANY_INFO.email}
+                      </a>
+                      .
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -356,12 +422,19 @@ ${formData.projectDescription.trim()}`);
                   <input
                     ref={firstInputRef}
                     id="quote-full-name"
+                    name="fullName"
                     type="text"
                     required
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="e.g. Adebayo Ogunleye"
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
+                  />
+                  <ValidationError
+                    prefix="Full Name"
+                    field="fullName"
+                    errors={state.errors}
+                    className="text-xs text-red-700 mt-1"
                   />
                 </div>
 
@@ -374,12 +447,19 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <input
                     id="quote-phone"
+                    name="phone"
                     type="tel"
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="e.g. 0816 974 1333"
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
+                  />
+                  <ValidationError
+                    prefix="Phone Number"
+                    field="phone"
+                    errors={state.errors}
+                    className="text-xs text-red-700 mt-1"
                   />
                 </div>
               </div>
@@ -391,15 +471,23 @@ ${formData.projectDescription.trim()}`);
                     htmlFor="quote-email"
                     className="block text-xs font-tech uppercase tracking-wider text-[#082757] font-bold mb-1"
                   >
-                    Email Address <span className="text-[#4F575B] font-normal normal-case">(optional)</span>
+                    Email Address <span className="text-red-600">*</span>
                   </label>
                   <input
                     id="quote-email"
+                    name="email"
                     type="email"
+                    required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. name@company.com"
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
+                  />
+                  <ValidationError
+                    prefix="Email"
+                    field="email"
+                    errors={state.errors}
+                    className="text-xs text-red-700 mt-1"
                   />
                 </div>
 
@@ -412,6 +500,7 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <select
                     id="quote-service"
+                    name="service"
                     required
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
@@ -423,6 +512,12 @@ ${formData.projectDescription.trim()}`);
                       </option>
                     ))}
                   </select>
+                  <ValidationError
+                    prefix="Service"
+                    field="service"
+                    errors={state.errors}
+                    className="text-xs text-red-700 mt-1"
+                  />
                 </div>
               </div>
 
@@ -437,12 +532,19 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <input
                     id="quote-location"
+                    name="propertyLocation"
                     type="text"
                     required
                     value={formData.propertyLocation}
                     onChange={(e) => setFormData({ ...formData, propertyLocation: e.target.value })}
                     placeholder="e.g. Ojota, Ikeja, Lekki, Lagos"
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
+                  />
+                  <ValidationError
+                    prefix="Property Location"
+                    field="propertyLocation"
+                    errors={state.errors}
+                    className="text-xs text-red-700 mt-1"
                   />
                 </div>
 
@@ -455,6 +557,7 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <select
                     id="quote-roof-type"
+                    name="roofType"
                     value={formData.roofType}
                     onChange={(e) => setFormData({ ...formData, roofType: e.target.value })}
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
@@ -479,6 +582,7 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <input
                     id="quote-area"
+                    name="estimatedArea"
                     type="text"
                     value={formData.estimatedArea}
                     onChange={(e) => setFormData({ ...formData, estimatedArea: e.target.value })}
@@ -496,6 +600,7 @@ ${formData.projectDescription.trim()}`);
                   </label>
                   <select
                     id="quote-timeline"
+                    name="timeline"
                     value={formData.timeline}
                     onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
                     className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
@@ -519,12 +624,19 @@ ${formData.projectDescription.trim()}`);
                 </label>
                 <textarea
                   id="quote-description"
+                  name="projectDescription"
                   rows={3}
                   required
                   value={formData.projectDescription}
                   onChange={(e) => setFormData({ ...formData, projectDescription: e.target.value })}
                   placeholder="Describe your roof condition, leak locations, new concrete slab or terrace area, or waterproofing questions..."
                   className="w-full bg-[#F8FAFC] border border-[#D3DCE5] focus:border-[#082757] focus:ring-1 focus:ring-[#082757] text-[#0E1724] text-sm px-3 py-2 rounded-sm outline-none transition-colors"
+                />
+                <ValidationError
+                  prefix="Project Description"
+                  field="projectDescription"
+                  errors={state.errors}
+                  className="text-xs text-red-700 mt-1"
                 />
               </div>
 
@@ -551,7 +663,11 @@ ${formData.projectDescription.trim()}`);
               </div>
 
               <div className="pt-1 text-[11px] text-[#4F575B]">
-                After submitting, you can send your formatted enquiry directly to {COMPANY_INFO.shortName} via WhatsApp or Email.
+                Your enquiry will be sent directly to {COMPANY_INFO.shortName}. You can also reach us anytime by phone or WhatsApp on{' '}
+                <a href={`tel:${primaryPhone.raw}`} className="text-[#082757] font-semibold hover:underline">
+                  {primaryPhone.number}
+                </a>
+                .
               </div>
 
               {/* Form Footer Actions */}
@@ -559,16 +675,28 @@ ${formData.projectDescription.trim()}`);
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  className="px-4 py-2.5 text-xs font-semibold text-[#4F575B] hover:text-[#082757] transition-colors cursor-pointer"
+                  disabled={state.submitting}
+                  className="px-4 py-2.5 text-xs font-semibold text-[#4F575B] hover:text-[#082757] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#F9DA14] hover:bg-[#E5C70E] text-[#082757] font-tech font-bold uppercase tracking-wider text-sm transition-colors cursor-pointer flex items-center gap-2 rounded-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082757]"
+                  disabled={state.submitting}
+                  aria-busy={state.submitting}
+                  className="px-6 py-2.5 bg-[#F9DA14] hover:bg-[#E5C70E] disabled:opacity-70 disabled:cursor-not-allowed text-[#082757] font-tech font-bold uppercase tracking-wider text-sm transition-colors cursor-pointer flex items-center gap-2 rounded-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082757]"
                 >
-                  Prepare Quote Enquiry
-                  <Send className="w-4 h-4" />
+                  {state.submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      Submit Quote Request
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>
@@ -578,3 +706,4 @@ ${formData.projectDescription.trim()}`);
     </div>
   );
 }
+

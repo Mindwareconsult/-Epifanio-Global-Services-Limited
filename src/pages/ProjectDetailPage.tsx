@@ -11,7 +11,9 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Camera
+  Camera,
+  Layers,
+  Info
 } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { COMPANY_INFO } from '../data/company';
@@ -136,10 +138,15 @@ export default function ProjectDetailPage({ onOpenQuoteModal }: ProjectDetailPag
       ? project.stages[activeStageIndex]
       : null;
 
+  const seoLocationsSuffix =
+    project.locations && project.locations.length > 0
+      ? ` — ${project.locations.map((loc) => loc.replace(/\.$/, '')).join(' & ')}`
+      : '';
+
   return (
     <div className="bg-[#F8FAFC] text-[#4F575B]">
       <SEO
-        title={`${project.title} | ${project.category} | Epifanio Global Services Limited`}
+        title={`${project.title}${seoLocationsSuffix} | Epifanio Global Services Limited`}
         description={project.summary}
         canonicalPath={`/projects/${project.slug}`}
         ogImage={project.image}
@@ -174,6 +181,14 @@ export default function ProjectDetailPage({ onOpenQuoteModal }: ProjectDetailPag
                   <MapPin className="w-3.5 h-3.5 text-[#F9DA14]" /> {project.location}
                 </span>
               )}
+              {project.locations?.map((loc) => (
+                <span
+                  key={loc}
+                  className="px-2.5 py-1 bg-[#0E1724] border border-white/15 text-xs font-tech text-slate-200 flex items-center gap-1.5 rounded-sm"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#F9DA14] flex-shrink-0" /> {loc}
+                </span>
+              ))}
               <span className="px-2.5 py-1 bg-[#0E1724] border border-white/15 text-xs font-tech text-slate-200 uppercase tracking-wider rounded-sm">
                 {project.propertyType}
               </span>
@@ -237,6 +252,16 @@ export default function ProjectDetailPage({ onOpenQuoteModal }: ProjectDetailPag
                       {project.stages.length} Site {project.stages.length === 1 ? 'Photograph' : 'Photographs'}
                     </span>
                   </div>
+
+                  {project.locations && project.locations.length > 1 && (
+                    <div className="p-3.5 bg-[#F8FAFC] border border-[#D3DCE5] rounded-sm flex items-start gap-2.5 text-xs text-[#4F575B]">
+                      <Info className="w-4 h-4 text-[#315E8C] flex-shrink-0 mt-0.5" />
+                      <span>
+                        Combined Project Documentation: These photographs document works across{' '}
+                        {project.locations.map((loc) => loc.replace(/\.$/, '')).join(' and ')} and are presented together without per-photograph facility attribution.
+                      </span>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {project.stages.map((stageItem, idx) => (
@@ -352,6 +377,29 @@ export default function ProjectDetailPage({ onOpenQuoteModal }: ProjectDetailPag
                   <Phone className="w-3.5 h-3.5 text-[#F9DA14]" /> Call {primaryPhone.number}
                 </a>
               </div>
+
+              {project.serviceSlug && project.serviceName && (
+                <div className="p-6 bg-white border border-[#D3DCE5] rounded-sm space-y-3 shadow-sm">
+                  <div className="flex items-center gap-2 text-[#315E8C]">
+                    <Layers className="w-4 h-4" />
+                    <span className="text-[11px] font-tech uppercase font-bold tracking-wider">
+                      Related Service
+                    </span>
+                  </div>
+                  <h4 className="font-heading text-xl uppercase font-bold text-[#082757]">
+                    {project.serviceName}
+                  </h4>
+                  <p className="text-xs text-[#4F575B] leading-relaxed">
+                    Learn how Epifanio Global Services Limited prepares roof decks, applies bituminous sheet membranes, and details critical roof junctions.
+                  </p>
+                  <Link
+                    to={`/services/${project.serviceSlug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-tech font-bold uppercase text-[#082757] hover:text-[#315E8C]"
+                  >
+                    View Service Details <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
 
               {relatedProjects.length > 0 && (
                 <div className="p-6 bg-white border border-[#D3DCE5] rounded-sm space-y-3 shadow-sm">

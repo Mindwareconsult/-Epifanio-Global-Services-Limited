@@ -62,24 +62,63 @@ export const COMPANY_INFO = {
 
   coreValues: [
     {
-      title: 'Integrity',
-      desc: 'Honest roof assessments, transparent quotation discussions, and dependable project communication from enquiry to handover.'
+      title: 'Professionalism and Integrity',
+      desc: 'Honest site assessments, transparent project communication, and accountable conduct from initial enquiry to handover.'
     },
     {
-      title: 'Quality',
-      desc: 'Focus on suitable waterproofing materials, careful surface preparation, and clean installation standards.'
+      title: 'Quality Assurance',
+      desc: 'Consistent attention to suitable waterproofing materials, careful preparation, and neat installation detailing.'
     },
     {
-      title: 'Safety',
-      desc: 'Responsible on-site working practices that protect technicians, building occupants, and surrounding property surfaces.'
+      title: 'Technical Excellence',
+      desc: 'Applying sound waterproofing methods and practical field experience across concrete, metal, and industrial roof structures.'
     },
     {
-      title: 'Customer Focus',
-      desc: 'Clear communication, responsive support, and waterproofing solutions tailored to the condition and needs of each roof.'
+      title: 'Health, Safety and Environmental Compliance',
+      desc: 'Disciplined site safety practices that protect personnel, building occupants, and surrounding property assets.'
     },
     {
-      title: 'Innovation',
-      desc: 'Applying appropriate waterproofing systems and thoughtful detailing methods suited to modern flat roofs, terraces, and exposed structures.'
+      title: 'Timely Project Delivery',
+      desc: 'Coordinated work scheduling and dependable execution designed to complete installations efficiently.'
+    },
+    {
+      title: 'Customer Satisfaction',
+      desc: 'Responsive support and durable waterproofing solutions tailored to the needs of each client property.'
     }
-  ]
+  ],
+
+  commitmentStatement: [
+    'At Epifanio Global Services Limited, we understand that every project requires technical precision, quality materials, professional supervision and strict adherence to health and safety standards.',
+    "Our goal is to consistently deliver durable, reliable and cost-effective solutions that meet our clients' expectations and industry standards."
+  ],
+
+  whyChooseSummary:
+    'We combine practical experience, skilled personnel, appropriate technology and quality materials to deliver dependable solutions for commercial, industrial and residential projects.',
+
+  clientsSection: {
+    title: 'OUR ESTEEMED CLIENTS',
+    headline: 'Building Trust Through Quality, Professionalism and Excellence.',
+    introParagraphs: [
+      'At Epifanio Global Services Limited, we take pride in providing professional waterproofing, roofing, construction and related technical services to reputable organisations across Nigeria.',
+      'Our commitment to quality workmanship, technical expertise, safety compliance and timely project delivery has enabled us to serve and work with recognised organisations across the manufacturing, real estate, hospitality, healthcare and construction industries.'
+    ],
+    footerNote: 'And other reputable corporate organisations.'
+  },
+
+  esteemedClients: [
+    { name: 'Nestlé Nigeria Plc', context: 'Agbara / Ota' },
+    { name: 'Dangote Group', context: 'Industrial & Manufacturing' },
+    { name: 'Eimar Real Estate', context: 'Real Estate' },
+    { name: 'Honeywell Flour Mills Plc, Apapa', context: 'Apapa, Lagos' },
+    { name: 'LoveWorld Medical Centre, Ikeja', context: 'Ikeja, Lagos' },
+    { name: 'Julius Berger Nigeria Plc', context: 'Construction' },
+    { name: 'Eko Hotel & Suites, Lagos', context: 'Hospitality' },
+    { name: 'Unilever Nigeria Plc, Ogun State', context: 'Ogun State' }
+  ],
+
+  closingBrandMessage: {
+    company: 'EPIFANIO GLOBAL SERVICES LIMITED',
+    headline: 'Your Trusted Partner in Waterproofing, Roofing and Construction Solutions.',
+    motto: 'Quality Is Our Commitment. Excellence Is Our Standard.'
+  }
 };

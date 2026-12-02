@@ -12,7 +12,10 @@ import {
   Wrench,
   Layers,
   Award,
-  Users
+  Users,
+  Building2,
+  CheckCircle2,
+  HardHat
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 import { SERVICES } from '../data/services';
@@ -30,31 +33,40 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
 
   const breadcrumbs = [{ name: 'About Us', path: '/about' }];
 
+  const coreValueIcons = [
+    Users,
+    ShieldCheck,
+    Wrench,
+    HardHat,
+    Clock,
+    CheckCircle2
+  ];
+
   const whyChoosePoints = [
     {
-      title: 'Specialist Roofing Waterproofing Focus',
-      desc: 'Dedicated expertise in roof waterproofing, bituminous sheet membrane installation, and leak remediation rather than generic building work.',
+      title: 'Practical Project Experience',
+      desc: 'Hands-on experience across commercial, industrial, and residential roof waterproofing, leak diagnostics, and structural detailing.',
       icon: Layers
     },
     {
-      title: 'Attention to Surface Preparation and Detailing',
-      desc: 'Focused care on substrate readiness, corners, parapet upstands, drainage outlets, and critical roof transitions.',
-      icon: Wrench
+      title: 'Skilled Personnel',
+      desc: 'Trained technicians applying disciplined surface preparation, controlled membrane installation, and attentive edge finishing.',
+      icon: Users
     },
     {
-      title: 'Focus on Quality Materials',
-      desc: 'Selecting appropriate waterproofing membranes and compatible detailing materials matched to the roof structure.',
+      title: 'Appropriate Technology & Quality Materials',
+      desc: 'Using suitable bituminous sheet membranes, torch-applied systems, and compatible detailing materials matched to roof conditions.',
       icon: ShieldCheck
     },
     {
-      title: 'Professional Workmanship',
-      desc: 'Disciplined execution, neat membrane overlaps, tidy site practices, and thorough final visual inspection before handover.',
+      title: 'Dependable Solutions Across Sectors',
+      desc: 'Delivering durable waterproofing and roofing protection tailored to commercial, industrial, and residential properties.',
       icon: Award
     },
     {
-      title: 'Customer-Focused Service',
-      desc: 'Clear communication, honest roof condition assessments, and practical recommendations tailored to property owners and managers.',
-      icon: Users
+      title: 'Surface Preparation & Detailing Care',
+      desc: 'Focused attention on corners, parapet upstands, drainage outlets, ventilation curbs, and critical roof penetrations.',
+      icon: Wrench
     }
   ];
 
@@ -234,11 +246,13 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
                 Our Commitment
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-[#082757]">
-                Protecting Properties &amp; Long-Term Investments From Water Damage
+                Technical Precision, Quality Materials &amp; Health and Safety Discipline
               </h2>
-              <p className="text-sm sm:text-base text-[#4F575B] leading-relaxed">
-                A leaking roof affects far more than surface appearance. Persistent water penetration can compromise concrete slabs, damage electrical conduits, stain interior ceilings, and weaken building finishes over time. Our commitment is to provide practical, reliable waterproofing work—grounded in proper roof assessment, clean surface preparation, and attentive finishing around every vulnerable roof detail.
-              </p>
+              {COMPANY_INFO.commitmentStatement.map((paragraph, idx) => (
+                <p key={idx} className="text-sm sm:text-base text-[#4F575B] leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
             </div>
             <div className="lg:col-span-5">
               <div className="rounded-sm overflow-hidden border border-[#D3DCE5] bg-[#F8FAFC]">
@@ -318,31 +332,94 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {COMPANY_INFO.coreValues.map((val, idx) => (
-              <div
-                key={val.title}
-                className="p-6 bg-white border border-[#D3DCE5] hover:border-[#315E8C] transition-colors rounded-sm flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-[#082757] text-[#F9DA14] text-xs font-tech font-bold mb-4">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="font-heading text-2xl uppercase font-bold text-[#082757]">
-                    {val.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#4F575B] mt-2 leading-relaxed">
-                    {val.desc}
-                  </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {COMPANY_INFO.coreValues.map((val, idx) => {
+              const ValueIcon = coreValueIcons[idx] || ShieldCheck;
+              return (
+                <div
+                  key={val.title}
+                  className="p-6 bg-white border border-[#D3DCE5] hover:border-[#315E8C] transition-colors rounded-sm flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-10 h-10 rounded-sm bg-[#F8FAFC] border border-[#D3DCE5] flex items-center justify-center text-[#082757]">
+                        <ValueIcon className="w-5 h-5" />
+                      </div>
+                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-sm bg-[#082757] text-[#F9DA14] text-xs font-tech font-bold">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-2xl uppercase font-bold text-[#082757] leading-snug">
+                      {val.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#4F575B] mt-2 leading-relaxed">
+                      {val.desc}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. Our Specialist Services */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#D3DCE5]">
+      {/* 6. Our Esteemed Clients */}
+      <section id="clients" className="py-16 md:py-20 bg-white border-b border-[#D3DCE5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs uppercase font-tech text-[#315E8C] font-bold tracking-widest block">
+                {COMPANY_INFO.clientsSection.title}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-[#082757] leading-tight">
+                {COMPANY_INFO.clientsSection.headline}
+              </h2>
+              {COMPANY_INFO.clientsSection.introParagraphs.map((paragraph, idx) => (
+                <p key={idx} className="text-sm sm:text-base text-[#4F575B] leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+              <div className="pt-2">
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#082757] hover:bg-[#0C326E] text-white font-tech font-bold uppercase tracking-wider text-xs rounded-sm transition-colors"
+                >
+                  View Documented Projects <ArrowRight className="w-4 h-4 text-[#F9DA14]" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {COMPANY_INFO.esteemedClients.map((client, idx) => (
+                  <div
+                    key={client.name}
+                    className="p-5 bg-[#F8FAFC] border border-[#D3DCE5] rounded-sm flex items-start gap-3.5"
+                  >
+                    <div className="w-9 h-9 rounded-sm bg-white border border-[#D3DCE5] flex items-center justify-center text-[#082757] flex-shrink-0 mt-0.5">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-tech uppercase tracking-wider text-[#315E8C] font-bold block">
+                        0{idx + 1} • {client.context}
+                      </span>
+                      <h3 className="font-heading text-xl uppercase font-bold text-[#082757] leading-snug mt-0.5">
+                        {client.name}
+                      </h3>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="p-4 bg-[#F8FAFC] border border-[#D3DCE5] rounded-sm text-xs font-tech uppercase tracking-wider text-[#082757] font-semibold">
+                {COMPANY_INFO.clientsSection.footerNote}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Our Specialist Services */}
+      <section className="py-16 md:py-20 bg-[#F8FAFC] border-b border-[#D3DCE5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -366,7 +443,7 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
               <Link
                 key={service.id}
                 to={`/services/${service.slug}`}
-                className="p-6 bg-[#F8FAFC] border border-[#D3DCE5] hover:border-[#082757] rounded-sm flex flex-col justify-between group transition-colors"
+                className="p-6 bg-white border border-[#D3DCE5] hover:border-[#082757] rounded-sm flex flex-col justify-between group transition-colors"
               >
                 <div>
                   <span className="text-[10px] font-tech uppercase tracking-wider text-[#315E8C] font-bold block mb-2">
@@ -388,21 +465,24 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
         </div>
       </section>
 
-      {/* 7. Why Choose Epifanio */}
+      {/* 8. Why Choose Epifanio */}
       <section className="py-16 md:py-20 bg-[#0E1724] text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl space-y-2">
               <span className="text-xs uppercase font-tech text-[#F9DA14] font-bold tracking-widest block">
-                Why Choose Epifanio
+                Why Choose Epifanio Global Services Limited?
               </span>
-              <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-white mt-1">
-                Built on Preparation, Detailing &amp; Dependable Execution
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-white">
+                Dependable Solutions Across Commercial, Industrial &amp; Residential Projects
               </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {COMPANY_INFO.whyChooseSummary}
+              </p>
             </div>
             <Link
               to="/our-process"
-              className="text-xs font-tech font-bold uppercase text-[#F9DA14] hover:underline flex items-center gap-1.5"
+              className="text-xs font-tech font-bold uppercase text-[#F9DA14] hover:underline flex items-center gap-1.5 whitespace-nowrap"
             >
               Read Our Waterproofing Process <ArrowRight className="w-4 h-4" />
             </Link>
@@ -432,14 +512,20 @@ export default function AboutPage({ onOpenQuoteModal }: AboutPageProps) {
         </div>
       </section>
 
-      {/* 8. Conversion Section */}
+      {/* 9. Closing Brand Message & Conversion Section */}
       <section className="py-16 md:py-20 bg-[#082757] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-white">
-            Discuss Your Roofing &amp; Waterproofing Requirements
+          <span className="text-xs uppercase font-tech text-[#F9DA14] font-bold tracking-widest block">
+            {COMPANY_INFO.closingBrandMessage.company}
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold uppercase text-white">
+            {COMPANY_INFO.closingBrandMessage.headline}
           </h2>
+          <p className="text-lg font-heading uppercase tracking-wide text-[#F9DA14] font-semibold">
+            {COMPANY_INFO.closingBrandMessage.motto}
+          </p>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            Whether you are waterproofing a new concrete deck, resolving persistent leaks, or protecting an exposed terrace in Lagos, speak with Epifanio Global Services Limited to discuss a suitable approach.
+            Whether you are waterproofing a commercial facility, industrial roof deck, or residential terrace, speak with Epifanio Global Services Limited to discuss a suitable approach.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <button

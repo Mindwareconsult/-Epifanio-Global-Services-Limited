@@ -727,5 +727,127 @@ export const PROJECTS: ProjectItem[] = [
     },
     groupingNote:
       'Requires manual confirmation on whether Projects 05, 14, and 15 belong to the same commercial property.'
+  },
+  {
+    id: 'project-16',
+    slug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    title: 'Bituminous Sheet Membrane Installation',
+    category: 'Roofing & Waterproofing',
+    propertyType: 'Industrial Roof Decks & Ventilation Curbs',
+    locations: [
+      'Dangote Cement Plant, Itori, Ogun State, Nigeria.',
+      'Nestlé Nigeria Plc, Ota, Ogun State, Nigeria.'
+    ],
+    serviceSlug: 'bituminous-sheet-membrane-installation',
+    serviceName: 'Bituminous Sheet Membrane Installation',
+    workStatus: 'Installation Documented',
+    featured: true,
+    image: '/assets/epifanio/projects/industrial-technician-flashing-ventilator-curb.webp',
+    imageWidth: 810,
+    imageHeight: 1080,
+    imageAlt:
+      'Waterproofing technician in green coveralls, hard hat, safety glasses, and protective gloves detailing bituminous sheet membrane flashing around a turbine roof ventilator curb',
+    galleryImages: [
+      '/assets/epifanio/projects/industrial-technician-flashing-ventilator-curb.webp',
+      '/assets/epifanio/projects/industrial-roof-ventilators-membrane-crew-overview.webp',
+      '/assets/epifanio/projects/industrial-turbine-ventilator-sealed-plinth-detail.webp',
+      '/assets/epifanio/projects/industrial-roof-ventilator-plinths-membrane-team.webp',
+      '/assets/epifanio/projects/industrial-roof-membrane-ventilators-plant-backdrop.webp',
+      '/assets/epifanio/projects/industrial-flat-roof-membrane-ventilator-rows.webp',
+      '/assets/epifanio/projects/industrial-silver-bituminous-membrane-roof-bay.webp',
+      '/assets/epifanio/projects/industrial-silver-bituminous-membrane-parapet-drain.webp'
+    ],
+    stages: [
+      {
+        stage: 'Roof-edge and parapet detailing',
+        image: '/assets/epifanio/projects/industrial-technician-flashing-ventilator-curb.webp',
+        width: 810,
+        height: 1080,
+        alt: 'Technician in green PPE coveralls and safety gloves detailing bituminous sheet membrane around a stainless-steel turbine ventilator concrete curb',
+        caption:
+          'Hand-fitted bituminous sheet membrane flashing around a turbine roof ventilator curb with safety gear and heating equipment on deck.'
+      },
+      {
+        stage: 'Installation progress',
+        image: '/assets/epifanio/projects/industrial-roof-ventilators-membrane-crew-overview.webp',
+        width: 809,
+        height: 1080,
+        alt: 'Crew members in hard hats and high-visibility vests inspecting parapet junctions across a bituminous membrane roof deck fitted with turbine ventilators',
+        caption:
+          'Active site supervision and perimeter parapet detailing across a large-span membrane-waterproofed roof slab with turbine ventilator curbs.'
+      },
+      {
+        stage: 'Roof-edge and parapet detailing',
+        image: '/assets/epifanio/projects/industrial-turbine-ventilator-sealed-plinth-detail.webp',
+        width: 809,
+        height: 1080,
+        alt: 'Close-up of stainless-steel turbine roof ventilator seated on a bituminous-wrapped square concrete pedestal across an industrial roof deck',
+        caption:
+          'Close-up of bituminous membrane sealing wrapped cleanly over a square concrete ventilator pedestal and deck junction.'
+      },
+      {
+        stage: 'Membrane application',
+        image: '/assets/epifanio/projects/industrial-roof-ventilator-plinths-membrane-team.webp',
+        width: 809,
+        height: 1080,
+        alt: 'Waterproofing team working near parapet walls across a wide flat roof covered with overlapping bituminous sheet membranes and sealed ventilator plinths',
+        caption:
+          'Continuous overlapping bituminous sheet rolls across the main roof field and wrapped ventilator plinths with crew working along the parapet.'
+      },
+      {
+        stage: 'Membrane application',
+        image: '/assets/epifanio/projects/industrial-roof-membrane-ventilators-plant-backdrop.webp',
+        width: 809,
+        height: 1080,
+        alt: 'Large industrial roof deck clad in dark bituminous sheet membrane with sealed ventilator plinths and distant industrial plant towers',
+        caption:
+          'Overlapping bituminous sheet membrane field and sealed ventilator bases overlooking surrounding industrial structures.'
+      },
+      {
+        stage: 'Installation progress',
+        image: '/assets/epifanio/projects/industrial-flat-roof-membrane-ventilator-rows.webp',
+        width: 809,
+        height: 1080,
+        alt: 'Long perspective across a multi-bay industrial flat roof covered in bituminous sheet membrane with rows of mounted turbine ventilators',
+        caption:
+          'Extended roof bay coverage showing aligned bituminous membrane runs and rows of waterproofed ventilator pedestals.'
+      },
+      {
+        stage: 'Membrane application',
+        image: '/assets/epifanio/projects/industrial-silver-bituminous-membrane-roof-bay.webp',
+        width: 1280,
+        height: 720,
+        alt: 'Enclosed concrete roof bay lined continuously with reflective silver-finished bituminous sheet membrane across deck and perimeter parapets',
+        caption:
+          'Reflective silver-coated bituminous sheet membrane laid continuously across an enclosed concrete roof bay and perimeter parapet walls.'
+      },
+      {
+        stage: 'Roof-edge and parapet detailing',
+        image: '/assets/epifanio/projects/industrial-silver-bituminous-membrane-parapet-drain.webp',
+        width: 720,
+        height: 1280,
+        alt: 'Reflective silver-finished bituminous sheet membrane covering concrete roof deck, parapet upstands, and a circular drainage opening',
+        caption:
+          'Reflective bituminous membrane coverage extending up enclosed parapet walls with a circular roof drain opening cut into the deck.'
+      }
+    ],
+    summary:
+      'Epifanio Global Services Limited undertook bituminous sheet membrane installation works at the Dangote Cement Plant, Itori, Ogun State, and Nestlé Nigeria Plc, Ota, Ogun State. The project photographs document membrane-covered roof surfaces, roof detailing around ventilation equipment, parapet upstands, and associated installation work.',
+    scope: [
+      'Application of bituminous sheet membrane systems across industrial roof decks for roof waterproofing',
+      'Detailed flashing and sealing around roof penetrations, stainless turbine ventilation equipment, and mounting plinths',
+      'Continuous membrane coverage up perimeter parapet walls and around roof drainage openings'
+    ],
+    specifications: {
+      'Service Provided': 'Bituminous Sheet Membrane Installation',
+      'Project Category': 'Roofing & Waterproofing',
+      'Documented Locations':
+        'Dangote Cement Plant (Itori, Ogun State) & Nestlé Nigeria Plc (Ota, Ogun State)',
+      'Published Photographs': '8 Combined Site Photographs',
+      'Photo Attribution':
+        'Combined portfolio documentation covering both facilities; individual photos are not facility-attributed.'
+    },
+    groupingNote:
+      'Combined portfolio entry covering works at Dangote Cement Plant, Itori, Ogun State, Nigeria, and Nestlé Nigeria Plc, Ota, Ogun State, Nigeria. Individual photographs have not been assigned to a specific facility.'
   }
 ];

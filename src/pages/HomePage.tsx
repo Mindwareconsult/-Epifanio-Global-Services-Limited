@@ -418,58 +418,71 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROJECTS.filter((project) => project.featured).map((project) => (
-              <article
-                key={project.id}
-                className="bg-[#F8FAFC] border border-[#D3DCE5] hover:border-[#315E8C] transition-all duration-200 rounded-sm overflow-hidden flex flex-col justify-between group shadow-sm"
-              >
-                <div>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="block relative aspect-4/3 overflow-hidden bg-[#0E1724] border-b border-[#D3DCE5]"
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      width={project.imageWidth}
-                      height={project.imageHeight}
-                      className="w-full h-full object-cover object-[center_35%] group-hover:scale-103 transition-transform duration-300"
-                      loading="lazy"
-                    />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#082757]/90 text-[10px] font-tech uppercase tracking-wider text-[#F9DA14] font-bold rounded-sm">
-                      {project.workStatus}
-                    </span>
-                    <span className="absolute bottom-3 right-3 px-2 py-0.5 bg-[#0E1724]/85 text-[10px] font-tech uppercase tracking-wider text-white font-semibold rounded-sm">
-                      {project.stages.length} {project.stages.length === 1 ? 'Photo' : 'Stages'}
-                    </span>
-                  </Link>
+            {[
+              ...PROJECTS.filter((project) => project.id === 'project-16'),
+              ...PROJECTS.filter((project) => project.featured && project.id !== 'project-16')
+            ]
+              .slice(0, 6)
+              .map((project) => (
+                <article
+                  key={project.id}
+                  className="bg-[#F8FAFC] border border-[#D3DCE5] hover:border-[#315E8C] transition-all duration-200 rounded-sm overflow-hidden flex flex-col justify-between group shadow-sm"
+                >
+                  <div>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="block relative aspect-4/3 overflow-hidden bg-[#0E1724] border-b border-[#D3DCE5]"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        className="w-full h-full object-cover object-[center_35%] group-hover:scale-103 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#082757]/90 text-[10px] font-tech uppercase tracking-wider text-[#F9DA14] font-bold rounded-sm">
+                        {project.workStatus}
+                      </span>
+                      <span className="absolute bottom-3 right-3 px-2 py-0.5 bg-[#0E1724]/85 text-[10px] font-tech uppercase tracking-wider text-white font-semibold rounded-sm">
+                        {project.stages.length} {project.stages.length === 1 ? 'Photo' : 'Photos'}
+                      </span>
+                    </Link>
 
-                  <div className="p-5 space-y-2.5">
-                    <span className="text-[10px] font-tech uppercase tracking-wider text-[#315E8C] font-bold block">
-                      {project.category}
-                    </span>
-                    <h3 className="text-2xl font-heading font-bold uppercase text-[#082757] group-hover:text-[#315E8C] transition-colors leading-tight">
-                      <Link to={`/projects/${project.slug}`}>{project.title}</Link>
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#4F575B] leading-relaxed line-clamp-2">
-                      {project.summary}
-                    </p>
+                    <div className="p-5 space-y-2.5">
+                      <span className="text-[10px] font-tech uppercase tracking-wider text-[#315E8C] font-bold block">
+                        {project.category}
+                      </span>
+                      <h3 className="text-2xl font-heading font-bold uppercase text-[#082757] group-hover:text-[#315E8C] transition-colors leading-tight">
+                        <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+                      </h3>
+                      {project.locations && project.locations.length > 0 && (
+                        <p className="text-[11px] font-tech font-semibold text-[#082757] leading-snug flex items-start gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#315E8C] flex-shrink-0 mt-0.5" />
+                          <span>
+                            {project.locations.map((loc) => loc.replace(/\.$/, '')).join(' • ')}
+                          </span>
+                        </p>
+                      )}
+                      <p className="text-xs sm:text-sm text-[#4F575B] leading-relaxed line-clamp-2">
+                        {project.summary}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="px-5 py-3.5 bg-white border-t border-[#D3DCE5] flex items-center justify-between text-xs">
-                  <span className="font-tech uppercase text-[#4F575B] font-semibold">
-                    {project.propertyType}
-                  </span>
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="font-tech font-bold uppercase text-[#082757] group-hover:text-[#315E8C] inline-flex items-center gap-1"
-                  >
-                    View Project Photos <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="px-5 py-3.5 bg-white border-t border-[#D3DCE5] flex items-center justify-between text-xs">
+                    <span className="font-tech uppercase text-[#4F575B] font-semibold truncate pr-2">
+                      {project.propertyType}
+                    </span>
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="font-tech font-bold uppercase text-[#082757] group-hover:text-[#315E8C] inline-flex items-center gap-1 whitespace-nowrap"
+                    >
+                      View Project Photos <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
           </div>
         </div>
       </section>
@@ -479,13 +492,16 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
           ===================================================================== */}
       <section className="py-16 md:py-20 bg-[#F8FAFC] border-b border-[#D3DCE5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-12 space-y-3">
             <span className="text-xs uppercase font-tech text-[#315E8C] font-bold tracking-widest block">
-              Why Choose Epifanio Global Services
+              Why Choose Epifanio Global Services Limited?
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold uppercase text-[#082757] mt-1 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold uppercase text-[#082757] leading-tight">
               Protecting Your Property Starts with the Right Waterproofing Approach
             </h2>
+            <p className="text-sm sm:text-base text-[#4F575B] leading-relaxed">
+              {COMPANY_INFO.whyChooseSummary}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -517,6 +533,64 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 6: OUR ESTEEMED CLIENTS (COMPACT CORPORATE PORTFOLIO STRIP)
+          ===================================================================== */}
+      <section className="py-14 md:py-16 bg-white border-b border-[#D3DCE5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl space-y-2">
+              <span className="text-xs uppercase font-tech text-[#315E8C] font-bold tracking-widest block">
+                {COMPANY_INFO.clientsSection.title}
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold uppercase text-[#082757] leading-tight">
+                {COMPANY_INFO.clientsSection.headline}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4F575B] leading-relaxed">
+                {COMPANY_INFO.clientsSection.introParagraphs[0]}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/projects"
+                className="px-4 py-2 bg-[#082757] hover:bg-[#0C326E] text-white font-tech font-bold uppercase text-xs rounded-sm transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+              >
+                Explore Projects <ArrowRight className="w-3.5 h-3.5 text-[#F9DA14]" />
+              </Link>
+              <Link
+                to="/about#clients"
+                className="text-xs font-tech font-bold uppercase text-[#315E8C] hover:text-[#082757] hover:underline whitespace-nowrap"
+              >
+                About Our Clients &rarr;
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {COMPANY_INFO.esteemedClients.map((client) => (
+              <div
+                key={client.name}
+                className="p-4 bg-[#F8FAFC] border border-[#D3DCE5] rounded-sm flex items-start gap-3"
+              >
+                <Building2 className="w-4 h-4 text-[#082757] flex-shrink-0 mt-1" />
+                <div>
+                  <span className="font-heading text-lg uppercase font-bold text-[#082757] block leading-snug">
+                    {client.name}
+                  </span>
+                  <span className="text-[11px] font-tech uppercase tracking-wider text-[#315E8C] font-semibold">
+                    {client.context}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-4 text-xs font-tech uppercase tracking-wider text-[#4F575B] font-semibold">
+            {COMPANY_INFO.clientsSection.footerNote}
+          </p>
         </div>
       </section>
 
@@ -706,7 +780,7 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 8: CONVERSION SECTION
+          SECTION 9: CONVERSION & CLOSING BRAND MESSAGE
           ===================================================================== */}
       <section className="py-16 md:py-20 bg-[#0E1724] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -714,13 +788,16 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
                 <span className="text-xs uppercase font-tech text-[#F9DA14] font-bold tracking-widest block">
-                  Speak With Our Waterproofing Team
+                  {COMPANY_INFO.closingBrandMessage.company}
                 </span>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold uppercase text-white leading-tight">
-                  Don't Let Roof Leakage Put Your Property at Risk.
+                  {COMPANY_INFO.closingBrandMessage.headline}
                 </h2>
+                <p className="text-base sm:text-lg font-heading uppercase tracking-wide text-[#F9DA14] font-semibold">
+                  {COMPANY_INFO.closingBrandMessage.motto}
+                </p>
                 <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-                  Discuss your roofing or waterproofing requirements with Epifanio Global Services Limited and take the next step towards a suitable solution for your property.
+                  Discuss your roofing, waterproofing, or structural protection requirements with our team and take the next step towards a dependable solution for your property.
                 </p>
               </div>
 
@@ -741,6 +818,12 @@ export default function HomePage({ onOpenQuoteModal }: HomePageProps) {
                   <MessageSquare className="w-4 h-4" />
                   CHAT WITH US ON WHATSAPP
                 </a>
+                <Link
+                  to="/contact"
+                  className="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-tech font-semibold uppercase tracking-wider text-xs transition-colors text-center rounded-sm"
+                >
+                  CONTACT OUR TEAM
+                </Link>
               </div>
             </div>
           </div>

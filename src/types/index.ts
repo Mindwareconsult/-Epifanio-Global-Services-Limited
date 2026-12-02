@@ -44,6 +44,7 @@ export interface ProjectItem {
   slug: string;
   title: string;
   category:
+    | 'Roofing & Waterproofing'
     | 'Flat & Concrete Roof Waterproofing'
     | 'Bituminous Membrane Installation'
     | 'Metal Roof Seam Waterproofing'
@@ -51,6 +52,9 @@ export interface ProjectItem {
     | 'Parapet & Terrace Waterproofing';
   propertyType: string;
   location?: string;
+  locations?: string[];
+  serviceSlug?: string;
+  serviceName?: string;
   workStatus: 'Completed Work' | 'Installation Documented' | 'Installation & Completed Work';
   image: string;
   imageWidth: number;

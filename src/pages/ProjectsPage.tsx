@@ -7,7 +7,8 @@ import {
   MessageSquare,
   FolderOpen,
   Layers,
-  CheckCircle2
+  CheckCircle2,
+  Building2
 } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { SERVICES } from '../data/services';
@@ -110,7 +111,7 @@ export default function ProjectsPage({ onOpenQuoteModal }: ProjectsPageProps) {
                 Every roof presents distinct substrate conditions, drainage falls, parapet transitions, and exposure demands. Protecting a building reliably depends on selecting an appropriate waterproofing system, preparing the roof surface carefully, and executing perimeter detailing cleanly.
               </p>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 space-y-4">
               <div className="p-5 bg-[#F8FAFC] border border-[#D3DCE5] rounded-sm space-y-2.5 text-xs sm:text-sm text-[#4F575B]">
                 <div className="flex items-center gap-2 text-[#082757] font-tech font-bold uppercase text-xs">
                   <ShieldCheck className="w-4 h-4 text-[#315E8C]" />
@@ -118,6 +119,23 @@ export default function ProjectsPage({ onOpenQuoteModal }: ProjectsPageProps) {
                 </div>
                 <p className="leading-relaxed">
                   We showcase only verified Epifanio Global Services Limited project records approved for publication—never fictional case studies or third-party work.
+                </p>
+              </div>
+              <div className="p-5 bg-[#082757] text-white rounded-sm space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-tech font-bold uppercase text-[#F9DA14]">
+                    <Building2 className="w-4 h-4" />
+                    Corporate Client Portfolio
+                  </span>
+                  <Link
+                    to="/about#clients"
+                    className="font-tech font-bold uppercase text-white hover:text-[#F9DA14] underline"
+                  >
+                    View Clients
+                  </Link>
+                </div>
+                <p className="text-slate-200 leading-relaxed">
+                  Across Nigeria, Epifanio serves corporate organisations including Nestlé Nigeria Plc, Dangote Group, Eimar Real Estate, Honeywell Flour Mills Plc (Apapa), LoveWorld Medical Centre (Ikeja), Julius Berger Nigeria Plc, Eko Hotel &amp; Suites (Lagos), and Unilever Nigeria Plc (Ogun State). Client relationships are presented separately from the individual documented project records below.
                 </p>
               </div>
             </div>
@@ -184,7 +202,7 @@ export default function ProjectsPage({ onOpenQuoteModal }: ProjectsPageProps) {
                         </span>
                         {project.stages.length > 1 && (
                           <span className="px-2.5 py-1 bg-[#F9DA14] text-[10px] font-tech text-[#082757] uppercase font-bold rounded-sm">
-                            {project.stages.length} Stages
+                            {project.stages.length} Photos
                           </span>
                         )}
                       </div>
@@ -202,6 +220,16 @@ export default function ProjectsPage({ onOpenQuoteModal }: ProjectsPageProps) {
                       <h3 className="font-heading text-2xl uppercase font-bold text-[#082757] group-hover:text-[#315E8C] transition-colors mt-1 leading-snug">
                         <Link to={`/projects/${project.slug}`}>{project.title}</Link>
                       </h3>
+                      {project.locations && project.locations.length > 0 && (
+                        <ul className="mt-2 space-y-1 text-[11px] font-tech text-[#082757] font-semibold">
+                          {project.locations.map((loc) => (
+                            <li key={loc} className="flex items-start gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-[#315E8C] flex-shrink-0 mt-0.5" />
+                              <span>{loc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       <p className="text-sm text-[#4F575B] mt-2.5 line-clamp-3 leading-relaxed">
                         {project.summary}
                       </p>

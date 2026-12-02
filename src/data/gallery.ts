@@ -414,5 +414,133 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Factory-sealed rolls of APP bituminous waterproofing membranes staged on site prior to application.',
     tags: ['Site Preparation', 'APP Membrane', 'ROFLEX', 'BituNil']
+  },
+  {
+    id: 'gal-27',
+    title: 'Ventilator Curb — Bituminous Flashing Detail',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Roof-edge and parapet detailing',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-technician-flashing-ventilator-curb.webp',
+    width: 810,
+    height: 1080,
+    alt: 'Technician in green coveralls, hard hat, and gloves detailing bituminous sheet membrane flashing around a turbine ventilator curb',
+    caption:
+      'Detailing bituminous sheet membrane flashing around a roof turbine ventilator curb during combined works for Dangote Cement Plant (Itori) and Nestlé Nigeria Plc (Ota).',
+    tags: ['Bituminous Membrane', 'Ventilator Curb', 'Detailing']
+  },
+  {
+    id: 'gal-28',
+    title: 'Industrial Roof Deck — Crew & Ventilator Overview',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Installation progress',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-roof-ventilators-membrane-crew-overview.webp',
+    width: 809,
+    height: 1080,
+    alt: 'Waterproofing crew in hard hats and high-visibility vests inspecting parapet lines across a roof covered in bituminous membrane and turbine ventilators',
+    caption:
+      'Crew inspection along parapet upstands across a bituminous membrane roof with sealed turbine ventilator pedestals.',
+    tags: ['Industrial Roof', 'Team Supervision', 'Ventilation Equipment']
+  },
+  {
+    id: 'gal-29',
+    title: 'Turbine Ventilator Plinth — Sealed Curb Junction',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Roof-edge and parapet detailing',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-turbine-ventilator-sealed-plinth-detail.webp',
+    width: 809,
+    height: 1080,
+    alt: 'Stainless-steel turbine roof ventilator mounted on a square concrete plinth completely wrapped in black bituminous waterproofing membrane',
+    caption:
+      'Close-up of bituminous membrane sealing around a square concrete turbine ventilator pedestal and adjacent roof membrane.',
+    tags: ['Curb Flashing', 'Ventilator Plinth', 'Roof Penetration']
+  },
+  {
+    id: 'gal-30',
+    title: 'Industrial Flat Roof — Membrane Field & Ventilator Plinths',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Membrane application',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-roof-ventilator-plinths-membrane-team.webp',
+    width: 809,
+    height: 1080,
+    alt: 'Wide view of overlapping bituminous sheet membranes and wrapped turbine ventilator plinths with team members near the parapet wall',
+    caption:
+      'Bituminous sheet membrane field coverage and wrapped ventilator plinths with crew working beside the perimeter parapet.',
+    tags: ['Bituminous Sheet', 'Flat Roof', 'Industrial']
+  },
+  {
+    id: 'gal-31',
+    title: 'Roof Membrane Expanse — Industrial Horizon View',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Membrane application',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-roof-membrane-ventilators-plant-backdrop.webp',
+    width: 809,
+    height: 1080,
+    alt: 'Industrial roof covered in overlapping bituminous membrane sheets and sealed ventilator bases with distant industrial towers',
+    caption:
+      'Membrane-covered industrial roof surface showing aligned sheet overlaps and waterproofed turbine ventilator bases.',
+    tags: ['Membrane Overlaps', 'Industrial Roof', 'Waterproofing']
+  },
+  {
+    id: 'gal-32',
+    title: 'Multi-Bay Roof Deck — Ventilator Row Alignment',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Installation progress',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-flat-roof-membrane-ventilator-rows.webp',
+    width: 809,
+    height: 1080,
+    alt: 'Long view across a membrane-waterproofed industrial flat roof showing parallel rows of stainless turbine ventilators on sealed curbs',
+    caption:
+      'Long-span bituminous sheet membrane runs and aligned rows of sealed roof turbine ventilator plinths.',
+    tags: ['Large-Span Roof', 'Turbine Ventilators', 'Membrane System']
+  },
+  {
+    id: 'gal-33',
+    title: 'Enclosed Roof Bay — Silver Bituminous Membrane Coverage',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Membrane application',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-silver-bituminous-membrane-roof-bay.webp',
+    width: 1280,
+    height: 720,
+    alt: 'Enclosed concrete roof bay finished with reflective silver bituminous waterproofing membrane extending up all perimeter parapet walls',
+    caption:
+      'Continuous reflective bituminous sheet membrane installation across a concrete roof bay and surrounding parapet walls.',
+    tags: ['Reflective Membrane', 'Parapet Flashing', 'Concrete Bay']
+  },
+  {
+    id: 'gal-34',
+    title: 'Parapet Wall & Roof Drain — Reflective Membrane Detail',
+    category: 'Industrial & Curb Waterproofing',
+    stage: 'Roof-edge and parapet detailing',
+    workStatus: 'Installation Photograph',
+    projectSlug: 'bituminous-sheet-membrane-installation-dangote-nestle',
+    projectTitle: 'Bituminous Sheet Membrane Installation',
+    image: '/assets/epifanio/projects/industrial-silver-bituminous-membrane-parapet-drain.webp',
+    width: 720,
+    height: 1280,
+    alt: 'Reflective silver bituminous sheet membrane laid across concrete roof deck, upstanding parapet walls, and around a circular deck drain',
+    caption:
+      'Reflective bituminous membrane detailing along parapet wall upstands and around a circular roof drainage opening.',
+    tags: ['Drain Detailing', 'Parapet Upstand', 'Reflective Membrane']
   }
 ];
