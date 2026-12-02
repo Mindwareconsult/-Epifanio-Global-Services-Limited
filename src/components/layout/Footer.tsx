@@ -195,7 +195,21 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
 
         {/* Bottom Copyright & Legal Bar */}
         <div className="mt-12 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>&copy; {currentYear} {COMPANY_INFO.name}. All Rights Reserved.</p>
+          <div className="space-y-1 text-center sm:text-left">
+            <p>&copy; {currentYear} {COMPANY_INFO.name}. All Rights Reserved.</p>
+            <p>
+              Website Development by{' '}
+              <a
+                href="https://mindwareconsult.com.ng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-[#F9DA14] hover:underline underline-offset-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F9DA14] rounded-xs"
+              >
+                Mindware Consulting Ltd
+              </a>
+              .
+            </p>
+          </div>
           <div className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Notice
